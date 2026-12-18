@@ -123,6 +123,10 @@ export function WaitlistForm() {
 - Redução de movimento: **não** usar `useReducedMotion()` para escolher props no render. Renderiza
   `initial="hidden"`, lê a preferência num `useEffect` e então anima, ou pula direto para o fim
   (`duration: 0`). Padrão em `features/ledgerloom/components/loom.tsx` (`useEntrance`).
+- Atributos que só existem no lado "Server" do diff e que não escrevemos (ex.: `__gcruniqueid`,
+  `__gcrremoteframetoken`) são o **navegador** mexendo no HTML (aqui, o Chrome do iOS, para o preenchimento
+  automático). Confirmar no Safari e ignorar. **Não** usar `suppressHydrationWarning` para isso: esconderia
+  divergências nossas de verdade. Em produção o painel não aparece.
 - Testar no celular pela rede (`allowedDevOrigins` no `next.config.ts`) e com "Remover animações"
   ligado no Android.
 
