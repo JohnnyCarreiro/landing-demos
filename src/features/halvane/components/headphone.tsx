@@ -96,7 +96,7 @@ export function Headphone() {
     g.rotation.x += (targetX - g.rotation.x) * Math.min(1, dt * 4);
     // Narrow/portrait screens: captions live in the lower half, so the product shrinks to the
     // screen width and stays in the upper half instead of sliding sideways.
-    const wide = size.width >= 768;
+    const wide = size.width >= 1024; // tablets in portrait use the phone layout
     const aspect = size.width / size.height;
     const scale = wide ? 1 : Math.min(1, Math.max(0.45, aspect * 1.05));
     const follow = Math.min(1, dt * 4);

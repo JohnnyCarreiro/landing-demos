@@ -7,6 +7,11 @@ import dynamic from "next/dynamic";
 import { useRef } from "react";
 import { colorways } from "../colorways";
 import { useStage } from "../store";
+import {
+  CanvasBoundary,
+  ProductPoster,
+  useWebGLSupport,
+} from "./canvas-fallback";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -72,7 +77,7 @@ export function Stage() {
     >
       <div className="sticky top-0 h-svh overflow-hidden">
         <div className="absolute inset-0">
-          <StageCanvas />
+          <ProductView />
         </div>
 
         <div
@@ -91,8 +96,8 @@ export function Stage() {
           <div
             key={m.title}
             data-moment
-            className={`invisible absolute top-1/2 max-w-sm -translate-y-1/2 px-6 max-md:inset-x-0 max-md:top-auto max-md:bottom-0 max-md:max-w-none max-md:translate-y-0 max-md:bg-gradient-to-t max-md:from-[var(--hv-mist)] max-md:from-70% max-md:to-transparent max-md:pt-16 max-md:pb-[7svh] ${
-              i % 2 === 0 ? "left-[6vw]" : "right-[6vw] md:text-right"
+            className={`invisible absolute top-1/2 max-w-sm -translate-y-1/2 px-6 max-lg:inset-x-0 max-lg:top-auto max-lg:bottom-0 max-lg:max-w-none max-lg:translate-y-0 max-lg:bg-gradient-to-t max-lg:from-[var(--hv-mist)] max-lg:from-70% max-lg:to-transparent max-lg:pt-16 max-lg:pb-[7svh] ${
+              i % 2 === 0 ? "left-[6vw]" : "right-[6vw] lg:text-right"
             }`}
           >
             <h2 className="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.02]">
@@ -106,7 +111,7 @@ export function Stage() {
 
         <div
           data-finishes
-          className="invisible absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-6 pt-16 pb-[7svh] text-center max-md:bg-gradient-to-t max-md:from-[var(--hv-mist)] max-md:from-70% max-md:to-transparent"
+          className="invisible absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-6 pt-16 pb-[7svh] text-center max-lg:bg-gradient-to-t max-lg:from-[var(--hv-mist)] max-lg:from-70% max-lg:to-transparent"
         >
           <h2 className="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.02]">
             Three finishes. One copper line.
@@ -146,5 +151,17 @@ function FinishPicker() {
         </label>
       ))}
     </fieldset>
+  );
+}
+
+/** 3D when the browser can draw it; the static poster otherwise (or if the renderer fails). */
+function ProductView() {
+  const webgl = useWebGLSupport();
+  if (webgl === "checking") return null;
+  if (webgl === "unsupported") return <ProductPoster />;
+  return (
+    <CanvasBoundary fallback={<ProductPoster />}>
+      <StageCanvas />
+    </CanvasBoundary>
   );
 }
