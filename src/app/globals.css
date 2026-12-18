@@ -128,3 +128,27 @@
     @apply font-sans;
   }
 }
+
+/* Ledgerloom demo theme (scoped) */
+.ledgerloom {
+  --ll-ink: #1e2a4a;
+  --ll-ink-soft: #55607a;
+  --ll-paper: #eef1f4;
+  --ll-rule: #d8dee6;
+  --ll-saffron: #d89b2b;
+  --ll-saffron-deep: #a8731a;
+  --ll-teal: #2a8c82;
+  --ll-madder: #b4483c;
+  --font-heading: var(--font-ll-display);
+  font-family: var(--font-ll-body), system-ui, sans-serif;
+  background: var(--ll-paper);
+  color: var(--ll-ink);
+  min-height: 100vh;
+  font-feature-settings: "tnum" 0;
+}
+.ledgerloom .font-heading {
+  font-family: var(--font-ll-display), system-ui, sans-serif;
+}
+.ledgerloom :focus-visible {
+  outline-color: var(--ll-teal);
+}
