@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  Center,
-  ContactShadows,
-  Environment,
-  Lightformer,
-} from "@react-three/drei";
+import { ContactShadows, Environment, Lightformer } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Suspense } from "react";
 import { Headphone } from "./headphone";
@@ -46,9 +41,7 @@ export default function StageCanvas() {
         />
       </Environment>
       <Suspense fallback={null}>
-        <Center>
-          <Headphone />
-        </Center>
+        <Headphone />
       </Suspense>
       <ContactShadows
         position={[0, -2.6, 0]}

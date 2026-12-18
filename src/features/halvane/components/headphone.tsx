@@ -1,6 +1,6 @@
 "use client";
 
-import { useGLTF } from "@react-three/drei";
+import { Center, useGLTF } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useMemo, useRef } from "react";
 import { Color, type Group, type Mesh, MeshStandardMaterial } from "three";
@@ -23,7 +23,7 @@ const xKeys: [number, number][] = [
   [1, 0],
 ];
 const yKeys: [number, number][] = [
-  [0, 0.55],
+  [0, 0.75],
   [0.1, 0],
   [0.8, 0],
   [0.92, 0.5],
@@ -76,7 +76,7 @@ export function Headphone() {
 
   // Colorway changes ease in over a few frames instead of snapping.
   const target = useMemo(() => new Color(), []);
-  useFrame((_, dt) => {
+  useFrame(({ size }, dt) => {
     const finish = DEBUG ? debugFinish : colorway.finish;
     const k = Math.min(1, dt * 6);
     for (const part of Object.keys(parts) as Part[]) {
@@ -94,16 +94,23 @@ export function Headphone() {
     const targetX = 0.15 - p * 0.35;
     g.rotation.y += (targetY - g.rotation.y) * Math.min(1, dt * 4);
     g.rotation.x += (targetX - g.rotation.x) * Math.min(1, dt * 4);
-    // Narrow screens put captions below the product, so it only needs to move vertically.
-    const wide = window.innerWidth >= 768;
-    g.position.x +=
-      ((wide ? at(xKeys, p) : 0) - g.position.x) * Math.min(1, dt * 4);
-    g.position.y += (at(yKeys, p) - g.position.y) * Math.min(1, dt * 4);
+    // Narrow/portrait screens: captions live in the lower half, so the product shrinks to the
+    // screen width and stays in the upper half instead of sliding sideways.
+    const wide = size.width >= 768;
+    const aspect = size.width / size.height;
+    const scale = wide ? 1 : Math.min(1, Math.max(0.45, aspect * 1.05));
+    const follow = Math.min(1, dt * 4);
+    g.scale.setScalar(g.scale.x + (scale - g.scale.x) * follow);
+    g.position.x += ((wide ? at(xKeys, p) : 0) - g.position.x) * follow;
+    g.position.y += ((wide ? at(yKeys, p) : 1.05) - g.position.y) * follow;
   });
 
   return (
     <group ref={group}>
-      <primitive object={scene} />
+      {/* Centered inside the rotating group, so it spins around its own middle. */}
+      <Center>
+        <primitive object={scene} />
+      </Center>
     </group>
   );
 }

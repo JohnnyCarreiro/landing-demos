@@ -77,9 +77,9 @@ export function Stage() {
 
         <div
           data-intro
-          className="pointer-events-none absolute inset-x-0 bottom-[8svh] px-6 text-center"
+          className="pointer-events-none absolute inset-x-0 bottom-0 px-6 pt-16 pb-[8svh] text-center bg-gradient-to-t from-[var(--hv-mist)] from-55% to-transparent"
         >
-          <h1 className="font-display text-[clamp(3.5rem,11vw,9.5rem)] leading-[0.9] tracking-[-0.02em]">
+          <h1 className="font-display text-[clamp(3.2rem,14vw,9.5rem)] leading-[0.9] tracking-[-0.02em]">
             Halvane One
           </h1>
           <p className="mt-4 text-lg text-[var(--hv-ink-soft)]">
@@ -91,7 +91,7 @@ export function Stage() {
           <div
             key={m.title}
             data-moment
-            className={`invisible absolute top-1/2 max-w-sm -translate-y-1/2 px-6 max-md:top-auto max-md:bottom-[7svh] max-md:translate-y-0 ${
+            className={`invisible absolute top-1/2 max-w-sm -translate-y-1/2 px-6 max-md:inset-x-0 max-md:top-auto max-md:bottom-0 max-md:max-w-none max-md:translate-y-0 max-md:bg-gradient-to-t max-md:from-[var(--hv-mist)] max-md:from-70% max-md:to-transparent max-md:pt-16 max-md:pb-[7svh] ${
               i % 2 === 0 ? "left-[6vw]" : "right-[6vw] md:text-right"
             }`}
           >
@@ -106,7 +106,7 @@ export function Stage() {
 
         <div
           data-finishes
-          className="invisible absolute inset-x-0 bottom-[7svh] flex flex-col items-center gap-5 px-6 text-center"
+          className="invisible absolute inset-x-0 bottom-0 flex flex-col items-center gap-5 px-6 pt-16 pb-[7svh] text-center max-md:bg-gradient-to-t max-md:from-[var(--hv-mist)] max-md:from-70% max-md:to-transparent"
         >
           <h2 className="font-display text-[clamp(2.2rem,4vw,3.4rem)] leading-[1.02]">
             Three finishes. One copper line.

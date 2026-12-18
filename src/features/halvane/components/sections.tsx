@@ -9,7 +9,7 @@ const container = "mx-auto w-full max-w-[1120px] px-6 md:px-10";
 
 export function Nav() {
   return (
-    <header className="fixed inset-x-0 top-0 z-10 bg-[var(--hv-mist)]/70 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-10 bg-[var(--hv-mist)]/92 backdrop-blur-sm">
       <div className={`${container} flex h-16 items-center justify-between`}>
         <a href="#top" className="font-display text-2xl">
           Halvane
