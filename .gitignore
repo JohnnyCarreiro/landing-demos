@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated marketing assets (scripts/marketing)
+/marketing-out/
+__pycache__/
