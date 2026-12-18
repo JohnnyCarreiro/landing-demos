@@ -37,9 +37,11 @@ export function WaitlistForm({
 export function WaitlistField({
   className,
   label = "Work email",
+  placeholder = "you@yourbusiness.com",
 }: {
   className?: string;
   label?: string;
+  placeholder?: string;
 }) {
   const id = useId();
   const failed = useWaitlist((s) => s.status === "failed");
@@ -53,7 +55,7 @@ export function WaitlistField({
         name="email"
         type="email"
         autoComplete="email"
-        placeholder="you@yourbusiness.com"
+        placeholder={placeholder}
         aria-invalid={failed || undefined}
         className="h-11 w-full rounded-[4px] border border-current/25 bg-transparent px-3.5 text-[15px] outline-none placeholder:opacity-60 focus-visible:border-current focus-visible:ring-2 focus-visible:ring-current/30 aria-invalid:border-[var(--ll-madder,#b4483c)]"
       />

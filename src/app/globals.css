@@ -152,3 +152,28 @@
 .ledgerloom :focus-visible {
   outline-color: var(--ll-teal);
 }
+
+/* Halvane demo theme (scoped) */
+.halvane {
+  --hv-ink: #23272b;
+  --hv-ink-soft: #5d656c;
+  --hv-mist: #e4e8ea;
+  --hv-copper: #b87333;
+  background: radial-gradient(
+      120% 80% at 50% 30%,
+      #f1f3f4 0%,
+      var(--hv-mist) 60%,
+      #d6dbde 100%
+    )
+    fixed;
+  color: var(--hv-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+.halvane .font-display {
+  font-family: var(--font-hv-display), Georgia, serif;
+  font-weight: 400;
+}
+.halvane :focus-visible {
+  outline-color: var(--hv-copper);
+}

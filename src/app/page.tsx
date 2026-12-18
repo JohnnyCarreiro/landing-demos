@@ -9,7 +9,7 @@ const demos = [
   {
     href: "/halvane",
     name: "Halvane One",
-    what: "Product launch with 3D and scroll animation (in progress)",
+    what: "Product launch: 3D product, scroll story, live finish picker",
   },
 ];
 
