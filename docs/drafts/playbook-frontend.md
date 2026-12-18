@@ -116,7 +116,17 @@ export function WaitlistForm() {
 - **Layouts do Tailwind:** podem servir de referência visual, mas são reescritos como componentes
   nossos por composição. Não copiamos código pago.
 
-## 7. Em aberto
+## 7. Animação sem erro de hydration
+
+- O primeiro render do cliente tem que ser **idêntico** ao do servidor. Nada que dependa do navegador
+  (`matchMedia`, `window`, hora local, `toLocaleString` com o fuso do aparelho) entra no render inicial.
+- Redução de movimento: **não** usar `useReducedMotion()` para escolher props no render. Renderiza
+  `initial="hidden"`, lê a preferência num `useEffect` e então anima, ou pula direto para o fim
+  (`duration: 0`). Padrão em `features/ledgerloom/components/loom.tsx` (`useEntrance`).
+- Testar no celular pela rede (`allowedDevOrigins` no `next.config.ts`) e com "Remover animações"
+  ligado no Android.
+
+## 8. Em aberto
 
 - [ ] Testes de tela: Testing Library + provider de teste, ou só e2e (Playwright)?
 - [ ] Formulários: React Hook Form ou `useActionState` + Zod puro?
